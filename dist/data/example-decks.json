@@ -1,0 +1,68 @@
+[
+  {
+    "id": "deck-wizards-arsenal",
+    "name": "Wizard's Arsenal",
+    "castleType": "Wizard Tower",
+    "cardIds": [
+      "card-mana-well",
+      "card-mana-well",
+      "card-arcane-sanctum",
+      "card-arcane-sanctum",
+      "card-mage-tower",
+      "card-mage-tower",
+      "card-large-mage-tower",
+      "card-large-mage-tower",
+      "card-gold-mine",
+      "card-gold-mine",
+      "card-farm",
+      "card-archery-range",
+      "card-lumber-mill",
+      "card-fast-scouts",
+      "card-iron-forge"
+    ]
+  },
+  {
+    "id": "deck-knights-honor",
+    "name": "Knight's Honor",
+    "castleType": "Knight's Cathedral",
+    "cardIds": [
+      "card-stone-quarry",
+      "card-stone-quarry",
+      "card-farm",
+      "card-farm",
+      "card-efficient-farm",
+      "card-armored-knights",
+      "card-armored-knights",
+      "card-armored-knights",
+      "card-fortified-tower",
+      "card-fortified-tower",
+      "card-large-barracks",
+      "card-barracks",
+      "card-gold-mine",
+      "card-iron-forge",
+      "card-siege-workshop"
+    ]
+  },
+  {
+    "id": "deck-orc-horde",
+    "name": "Orc Horde",
+    "castleType": "Orc Den",
+    "cardIds": [
+      "card-war-camp",
+      "card-war-camp",
+      "card-war-camp",
+      "card-fast-scouts",
+      "card-fast-scouts",
+      "card-fast-scouts",
+      "card-barracks",
+      "card-barracks",
+      "card-lumber-mill",
+      "card-lumber-mill",
+      "card-lumber-mill",
+      "card-farm",
+      "card-farm",
+      "card-gold-mine",
+      "card-archery-range"
+    ]
+  }
+]

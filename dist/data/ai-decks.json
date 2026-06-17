@@ -1,0 +1,53 @@
+[
+  {
+    "id": "ai-deck-wizard",
+    "name": "Wizard's Arsenal",
+    "cardIds": [
+      "ai-card-resource-mana",
+      "ai-card-resource-mana",
+      "ai-card-resource-gold",
+      "ai-card-resource-gold",
+      "ai-card-resource-food",
+      "ai-card-unit-warrior",
+      "ai-card-unit-warrior",
+      "ai-card-unit-heavy",
+      "ai-card-resource-mana",
+      "ai-card-unit-fast"
+    ],
+    "castleType": "Wizard Tower"
+  },
+  {
+    "id": "ai-deck-knight",
+    "name": "Knight's Army",
+    "cardIds": [
+      "ai-card-resource-food",
+      "ai-card-resource-food",
+      "ai-card-resource-gold",
+      "ai-card-resource-wood",
+      "ai-card-unit-warrior",
+      "ai-card-unit-warrior",
+      "ai-card-unit-warrior",
+      "ai-card-unit-fast",
+      "ai-card-unit-fast",
+      "ai-card-resource-stone"
+    ],
+    "castleType": "Knight's Cathedral"
+  },
+  {
+    "id": "ai-deck-orc",
+    "name": "Orc Horde",
+    "cardIds": [
+      "ai-card-resource-food",
+      "ai-card-resource-stone",
+      "ai-card-resource-stone",
+      "ai-card-resource-gold",
+      "ai-card-unit-heavy",
+      "ai-card-unit-heavy",
+      "ai-card-unit-warrior",
+      "ai-card-unit-warrior",
+      "ai-card-unit-fast",
+      "ai-card-resource-wood"
+    ],
+    "castleType": "Orc Den"
+  }
+]

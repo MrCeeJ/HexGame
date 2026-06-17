@@ -1,0 +1,132 @@
+[
+  {
+    "id": "ai-card-resource-food",
+    "name": "AI Farm",
+    "type": "building",
+    "costType": "Gold",
+    "costAmount": 5,
+    "visualAppearance": "farm",
+    "harvestRadius": 2,
+    "harvestEntries": [
+      { "resourceType": "Food", "harvestRate": 2 }
+    ],
+    "unitSpawnRate": 0,
+    "unitHealth": 0,
+    "unitAttackDamage": 0,
+    "unitMovementSpeed": 0,
+    "attributes": []
+  },
+  {
+    "id": "ai-card-resource-wood",
+    "name": "AI Lumber Mill",
+    "type": "building",
+    "costType": "Gold",
+    "costAmount": 6,
+    "visualAppearance": "lumber-mill",
+    "harvestRadius": 2,
+    "harvestEntries": [
+      { "resourceType": "Wood", "harvestRate": 2 }
+    ],
+    "unitSpawnRate": 0,
+    "unitHealth": 0,
+    "unitAttackDamage": 0,
+    "unitMovementSpeed": 0,
+    "attributes": []
+  },
+  {
+    "id": "ai-card-resource-stone",
+    "name": "AI Quarry",
+    "type": "building",
+    "costType": "Gold",
+    "costAmount": 7,
+    "visualAppearance": "quarry",
+    "harvestRadius": 2,
+    "harvestEntries": [
+      { "resourceType": "Stone", "harvestRate": 3 }
+    ],
+    "unitSpawnRate": 0,
+    "unitHealth": 0,
+    "unitAttackDamage": 0,
+    "unitMovementSpeed": 0,
+    "attributes": []
+  },
+  {
+    "id": "ai-card-resource-mana",
+    "name": "AI Mana Well",
+    "type": "building",
+    "costType": "Gold",
+    "costAmount": 10,
+    "visualAppearance": "mana-well",
+    "harvestRadius": 3,
+    "harvestEntries": [
+      { "resourceType": "Mana", "harvestRate": 2 }
+    ],
+    "unitSpawnRate": 0,
+    "unitHealth": 0,
+    "unitAttackDamage": 0,
+    "unitMovementSpeed": 0,
+    "attributes": []
+  },
+  {
+    "id": "ai-card-resource-gold",
+    "name": "AI Gold Mine",
+    "type": "building",
+    "costType": "Wood",
+    "costAmount": 8,
+    "visualAppearance": "gold-mine",
+    "harvestRadius": 2,
+    "harvestEntries": [
+      { "resourceType": "Gold", "harvestRate": 2 }
+    ],
+    "unitSpawnRate": 0,
+    "unitHealth": 0,
+    "unitAttackDamage": 0,
+    "unitMovementSpeed": 0,
+    "attributes": []
+  },
+  {
+    "id": "ai-card-unit-warrior",
+    "name": "AI Barracks",
+    "type": "unit-producing",
+    "costType": "Gold",
+    "costAmount": 12,
+    "visualAppearance": "barracks",
+    "harvestRadius": 0,
+    "harvestEntries": [],
+    "unitSpawnRate": 4,
+    "unitHealth": 100,
+    "unitAttackDamage": 15,
+    "unitMovementSpeed": 2,
+    "attributes": []
+  },
+  {
+    "id": "ai-card-unit-fast",
+    "name": "AI Scout Camp",
+    "type": "unit-producing",
+    "costType": "Food",
+    "costAmount": 8,
+    "visualAppearance": "scout-camp",
+    "harvestRadius": 0,
+    "harvestEntries": [],
+    "unitSpawnRate": 3,
+    "unitHealth": 60,
+    "unitAttackDamage": 10,
+    "unitMovementSpeed": 4,
+    "attributes": ["Fast"]
+  },
+  {
+    "id": "ai-card-unit-heavy",
+    "name": "AI Siege Workshop",
+    "type": "unit-producing",
+    "costType": "Stone",
+    "costAmount": 18,
+    "visualAppearance": "siege-workshop",
+    "harvestRadius": 0,
+    "harvestEntries": [],
+    "unitSpawnRate": 7,
+    "unitHealth": 250,
+    "unitAttackDamage": 40,
+    "unitMovementSpeed": 1,
+    "attributes": ["Armored"]
+  }
+]

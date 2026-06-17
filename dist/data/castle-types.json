@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Wizard Tower",
+    "startingHealth": 800,
+    "unitTheme": "mage",
+    "startingResources": { "Gold": 11, "Mana": 6 },
+    "passiveProduction": { "Food": 1, "Wood": 1, "Stone": 1, "Mana": 1, "Gold": 1 },
+    "passiveBonus": {
+      "target": "buildings",
+      "property": "harvestRate",
+      "modifier": { "type": "multiplier", "value": 1.25 }
+    },
+    "drawRate": 12
+  },
+  {
+    "name": "Knight's Cathedral",
+    "startingHealth": 1200,
+    "unitTheme": "knight",
+    "startingResources": { "Gold": 10, "Stone": 5 },
+    "passiveProduction": { "Food": 2, "Wood": 1, "Stone": 2 },
+    "passiveBonus": {
+      "target": "units",
+      "property": "health",
+      "modifier": { "type": "multiplier", "value": 1.25 }
+    },
+    "drawRate": 10
+  },
+  {
+    "name": "Orc Den",
+    "startingHealth": 700,
+    "unitTheme": "orc",
+    "startingResources": { "Gold": 15, "Food": 5 },
+    "passiveProduction": { "Food": 2, "Wood": 2, "Stone": 1 },
+    "passiveBonus": {
+      "target": "units",
+      "property": "attackDamage",
+      "modifier": { "type": "multiplier", "value": 1.25 }
+    },
+    "drawRate": 7
+  }
+]
