@@ -1,6 +1,19 @@
 import { HexCoord, HexBoard, HexCell, Entity, TerrainType } from '../core/types';
 import { coordToKey } from '../core/hex-utils';
-import { Graphics } from 'pixi.js';
+import { Graphics, Sprite, Texture, Assets } from 'pixi.js';
+
+/**
+ * Mapping from terrain type to image asset path.
+ */
+export const TERRAIN_TEXTURES: Record<TerrainType, string> = {
+  grass: '/assets/Hex - Grass.webp',
+  food: '/assets/Hex - Farm.webp',
+  trees: '/assets/Hex - Grass.webp',
+  stone: '/assets/Hex - Stone.webp',
+  iron: '/assets/Hex - Steel.webp',
+  'gold-vein': '/assets/Hex - Gold.webp',
+  'mana-crystal': '/assets/Hex - Water.webp',
+};
 
 /**
  * Terrain color palette - distinct colors per terrain type.
@@ -53,16 +66,19 @@ const DEFAULT_CONFIG: HexRendererConfig = {
 
 /**
  * Converts a hex axial coordinate to a "flat" screen position (no perspective yet).
- * Uses pointy-top hex layout so that rows (same r) are horizontal:
- *   x = size * (sqrt(3) * q + sqrt(3)/2 * r)
- *   y = size * (3/2 * r)
+ * Uses flat-top hex layout (points left/right, flat top/bottom):
+ *   x = size * (3/2) * q
+ *   y = size * sqrt(3) * r + (q is odd ? size * sqrt(3)/2 : 0)
  *
- * This ensures cells at the same r value form a straight horizontal line,
- * giving the board flat top and bottom edges.
+ * Columns are evenly spaced horizontally. Odd columns are shifted down
+ * by half a hex height for proper tiling. Rows at the same r are horizontal.
  */
 export function axialToPixelFlat(q: number, r: number, size: number): { x: number; y: number } {
-  const x = size * (Math.sqrt(3) * q + Math.sqrt(3) / 2 * r);
-  const y = size * (3 / 2) * r;
+  const x = size * (3 / 2) * q;
+  const rowHeight = size * Math.sqrt(3);
+  // Odd columns shift down by half a row height for hex tiling
+  const yOffset = (q % 2 !== 0) ? rowHeight * 0.5 : 0;
+  const y = rowHeight * r + yOffset;
   return { x, y };
 }
 
@@ -100,11 +116,30 @@ export class HexRenderer {
   private container: any; // PIXI.Container (typed as any to avoid import issues in tests)
   private minFlatY: number = 0;
   private maxFlatY: number = 0;
+  private textureCache: Map<string, Texture> = new Map();
+  private texturesLoaded: boolean = false;
 
   constructor(container: any, config?: Partial<HexRendererConfig>) {
     this.config = { ...DEFAULT_CONFIG, ...config };
     this.container = container;
     this.computeYRange();
+    this.loadTextures();
+  }
+
+  /**
+   * Pre-load all terrain textures.
+   */
+  private async loadTextures(): Promise<void> {
+    try {
+      for (const [terrain, path] of Object.entries(TERRAIN_TEXTURES)) {
+        const texture = await Assets.load(path);
+        this.textureCache.set(terrain, texture);
+      }
+      this.texturesLoaded = true;
+    } catch (e) {
+      // Fallback to colored polygons if textures fail to load
+      console.warn('[HexRenderer] Failed to load textures, using colored fallback:', e);
+    }
   }
 
   /**
@@ -147,19 +182,14 @@ export class HexRenderer {
   hexToScreen(coord: HexCoord): { x: number; y: number } {
     const { baseHexSize, yScale, topScale, bottomScale, offsetX, offsetY } = this.config;
 
-    // Step 1: Flat hex position (pointy-top)
+    // Step 1: Flat-top hex position
     const flat = axialToPixelFlat(coord.q, coord.r, baseHexSize);
 
-    // Step 2: Row-based scale factor
+    // Step 2: Row-based scale factor (based on y position for perspective)
     const scale = getScaleForRow(flat.y, this.minFlatY, this.maxFlatY, topScale, bottomScale);
 
-    // Step 3: Center the board by removing the cumulative r-offset from x.
-    // In axial pointy-top: x = sqrt(3)*q*size + sqrt(3)/2*r*size
-    // The sqrt(3)/2*r part causes the slope. We subtract it so q=0 is always centered,
-    // but we keep a half-hex stagger for ODD rows so hexes tile without gaps.
-    const colSpacing = baseHexSize * Math.sqrt(3); // horizontal distance between cells in same row
-    const halfStagger = (coord.r % 2 !== 0) ? colSpacing * 0.5 : 0;
-    const screenX = (coord.q * colSpacing + halfStagger) * scale + offsetX;
+    // Step 3: Apply perspective scaling — x scales with row, centered on screen
+    const screenX = flat.x * scale + offsetX;
 
     // Step 4: Apply y-axis compression and row-based scaling
     const screenY = flat.y * yScale * scale + offsetY;
@@ -193,9 +223,7 @@ export class HexRenderer {
         const flat = axialToPixelFlat(q, r, baseHexSize);
         const scale = getScaleForRow(flat.y, this.minFlatY, this.maxFlatY, topScale, bottomScale);
 
-        const colSpacing = baseHexSize * Math.sqrt(3);
-        const halfStagger = (r % 2 !== 0) ? colSpacing * 0.5 : 0;
-        const sx = (q * colSpacing + halfStagger) * scale;
+        const sx = flat.x * scale;
         const sy = flat.y * yScale * scale;
 
         const dx = localX - sx;
@@ -241,7 +269,7 @@ export class HexRenderer {
   }
 
   /**
-   * Render a single hex cell with terrain color and territory overlay.
+   * Render a single hex cell with terrain texture or colored polygon fallback.
    */
   private renderCell(cell: HexCell, board: HexBoard): void {
     if (!this.container?.addChild) return;
@@ -250,10 +278,34 @@ export class HexRenderer {
     const hexSize = this.getHexSizeAt(cell.coord);
     const key = coordToKey(cell.coord);
 
-    // Determine base terrain color
+    // Try sprite-based rendering if textures are loaded
+    const texture = this.textureCache.get(cell.terrain);
+    if (texture && this.texturesLoaded) {
+      const sprite = new Sprite(texture);
+      sprite.anchor.set(0.5);
+      sprite.position.set(screenPos.x, screenPos.y);
+      // Scale the sprite to fit the hex cell size (doubled for larger visuals)
+      const targetWidth = hexSize * 4;
+      const targetHeight = hexSize * 4 * this.config.yScale;
+      sprite.width = targetWidth;
+      sprite.height = targetHeight;
+
+      // Apply territory tinting
+      const isPlayerTerritory = board.playerTerritory.has(key);
+      const isAITerritory = board.aiTerritory.has(key);
+      if (isAITerritory) {
+        sprite.tint = 0xcccccc; // slightly darker for AI territory
+      } else if (isPlayerTerritory) {
+        sprite.tint = 0xffffff; // full brightness for player territory
+      }
+
+      this.container.addChild(sprite);
+      return;
+    }
+
+    // Fallback: colored polygon rendering
     let color = TERRAIN_COLORS[cell.terrain] ?? TERRAIN_COLORS.grass;
 
-    // Apply territory shading
     const isPlayerTerritory = board.playerTerritory.has(key);
     const isAITerritory = board.aiTerritory.has(key);
 
@@ -263,17 +315,12 @@ export class HexRenderer {
       color = darkenColor(color, 0.15);
     }
 
-    // Create hex polygon graphics
     const graphics = this.createGraphics();
-
-    // Draw hexagonal shape (flat-top) using PixiJS v8 API
     const points = this.getHexPoints(hexSize);
     graphics.poly(points);
     graphics.fill({ color });
     graphics.poly(points);
     graphics.stroke({ color: 0x333333, width: 1, alpha: 0.5 });
-
-    // Position
     graphics.position.set(screenPos.x, screenPos.y);
 
     this.container.addChild(graphics);
@@ -286,7 +333,7 @@ export class HexRenderer {
     if (!this.container?.addChild) return;
 
     const color = valid ? 0x00ff00 : 0xff0000;
-    const alpha = 0.3;
+    const fillAlpha = 0.3;
 
     for (const coord of cells) {
       const screenPos = this.hexToScreen(coord);
@@ -295,8 +342,12 @@ export class HexRenderer {
       const graphics = this.createGraphics();
 
       const points = this.getHexPoints(hexSize);
+      // Fill with semi-transparent color
       graphics.poly(points);
-      graphics.fill({ color, alpha });
+      graphics.fill({ color, alpha: fillAlpha });
+      // Stroke with more opaque border for visibility
+      graphics.poly(points);
+      graphics.stroke({ color, width: 2, alpha: 0.8 });
 
       graphics.position.set(screenPos.x, screenPos.y);
 
@@ -305,13 +356,14 @@ export class HexRenderer {
   }
 
   /**
-   * Generate pointy-top hexagon points centered at (0,0).
-   * Pointy-top has vertices at 30°, 90°, 150°, 210°, 270°, 330°.
+   * Generate flat-top hexagon points centered at (0,0).
+   * Flat-top has vertices at 0°, 60°, 120°, 180°, 240°, 300°.
+   * Points on left/right, flat edges on top/bottom.
    */
   private getHexPoints(size: number): number[] {
     const points: number[] = [];
     for (let i = 0; i < 6; i++) {
-      const angle = (Math.PI / 3) * i + Math.PI / 6; // offset by 30° for pointy-top
+      const angle = (Math.PI / 3) * i; // no offset = flat-top
       points.push(size * Math.cos(angle));
       points.push(size * Math.sin(angle) * this.config.yScale);
     }

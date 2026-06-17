@@ -34,12 +34,12 @@ function createTestBoard() {
   for (let q = 0; q < 7; q++) {
     for (let r = 0; r < 7; r++) {
       const key = `${q},${r}`;
-      const terrain = r <= 1 ? 'food' : 'grass'; // some food terrain in AI territory
+      // All cells are grass so unit-producing cards (the default test card) can always be placed
       cells.set(key, {
         coord: { q, r },
-        terrain,
-        resource: terrain === 'food' ? 'Food' : null,
-        resourceAmount: terrain === 'food' ? 100 : 0,
+        terrain: 'grass',
+        resource: null,
+        resourceAmount: 0,
         entityId: null,
       });
 

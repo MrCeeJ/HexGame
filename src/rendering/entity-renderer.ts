@@ -29,6 +29,14 @@ export const CASTLE_COLORS: Record<PlayerId, number> = {
 };
 
 /**
+ * Circular spawn timer constants.
+ */
+export const TIMER_STROKE_WIDTH = 3;
+export const TIMER_BG_ALPHA = 0.3;
+export const TIMER_FG_ALPHA = 1.0;
+export const TIMER_START_ANGLE = -Math.PI / 2;
+
+/**
  * Health bar color thresholds.
  * Returns a color on the green→red gradient based on health ratio.
  */
@@ -55,6 +63,7 @@ export interface RenderedEntity {
   healthBarColor: number;
   facingAngle?: number; // radians, only for units
   drawOrder: number; // higher = rendered later (on top)
+  spawnProgress?: number; // 0-1 ratio for unit-producing buildings
 }
 
 /**
@@ -155,6 +164,12 @@ export class EntityRenderer {
       const screen = this.hexRenderer.hexToScreen(building.position);
       const healthRatio = building.maxHealth > 0 ? building.health / building.maxHealth : 0;
 
+      // Compute spawn progress for unit-producing buildings (Requirements 2.1, 2.2, 2.3, 2.4, 2.7)
+      let spawnProgress: number | undefined;
+      if (building.type === 'unit-producing' && building.health > 0 && building.spawnRate > 0) {
+        spawnProgress = Math.min(Math.max(building.spawnTimer / building.spawnRate, 0), 1);
+      }
+
       rendered.push({
         id: building.id,
         type: 'building',
@@ -165,22 +180,39 @@ export class EntityRenderer {
         healthRatio,
         healthBarColor: getHealthBarColor(healthRatio),
         drawOrder: drawOrder++,
+        ...(spawnProgress !== undefined && { spawnProgress }),
       });
     }
 
     // Layer 2: Units (rendered in front of buildings per requirement 4.4)
     for (const unit of units) {
-      const screen = this.hexRenderer.hexToScreen(unit.position);
       const healthRatio = unit.maxHealth > 0 ? unit.health / unit.maxHealth : 0;
       const theme = getUnitThemeForCastleType(unit.castleType);
       const color = UNIT_THEME_COLORS[theme] ?? UNIT_THEME_COLORS.mage;
       const facingAngle = computeFacingAngle(unit, this.hexRenderer);
 
+      // Compute screen position with interpolation for moving units
+      let screenX: number;
+      let screenY: number;
+
+      if (unit.state === 'moving' && unit.path.length > 0) {
+        // Interpolate between current position and next path cell
+        const currentScreen = this.hexRenderer.hexToScreen(unit.position);
+        const nextScreen = this.hexRenderer.hexToScreen(unit.path[0]);
+        screenX = currentScreen.x + (nextScreen.x - currentScreen.x) * unit.movementProgress;
+        screenY = currentScreen.y + (nextScreen.y - currentScreen.y) * unit.movementProgress;
+      } else {
+        // Idle, attacking, or moving with empty path: exact cell position
+        const screen = this.hexRenderer.hexToScreen(unit.position);
+        screenX = screen.x;
+        screenY = screen.y;
+      }
+
       rendered.push({
         id: unit.id,
         type: 'unit',
-        screenX: screen.x,
-        screenY: screen.y,
+        screenX,
+        screenY,
         color,
         label: theme,
         healthRatio,
@@ -242,6 +274,11 @@ export class EntityRenderer {
     // Draw health bar above entity
     this.drawHealthBar(graphics, hexSize, entity.healthRatio, entity.healthBarColor);
 
+    // Draw circular spawn timer around building
+    if (entity.type === 'building' && entity.spawnProgress !== undefined) {
+      this.drawSpawnCircularTimer(graphics, hexSize, entity.spawnProgress, entity.color);
+    }
+
     // Position on screen
     graphics.position.set(entity.screenX, entity.screenY);
 
@@ -297,11 +334,15 @@ export class EntityRenderer {
     healthRatio: number,
     barColor: number
   ): void {
-    const barWidth = entitySize * 0.7;
-    const barHeight = 4;
-    const barY = -(entitySize * 0.5) - barHeight - 2;
+    const barWidth = entitySize * 0.9;
+    const barHeight = 6;
+    const barY = -(entitySize * 0.5) - barHeight - 4;
 
-    // Background (dark)
+    // Border/outline for visibility against any background
+    graphics.rect(-barWidth / 2 - 1, barY - 1, barWidth + 2, barHeight + 2);
+    graphics.fill({ color: 0x000000 });
+
+    // Background (dark gray)
     graphics.rect(-barWidth / 2, barY, barWidth, barHeight);
     graphics.fill({ color: 0x333333 });
 
@@ -310,6 +351,35 @@ export class EntityRenderer {
     if (fillWidth > 0) {
       graphics.rect(-barWidth / 2, barY, fillWidth, barHeight);
       graphics.fill({ color: barColor });
+    }
+  }
+
+
+
+  /**
+   * Draw a circular spawn timer around a unit-producing building.
+   * Background track: full circle, alpha 0.3, stroke-only.
+   * Foreground arc: partial arc proportional to progress, alpha 1.0, stroke-only.
+   */
+  drawSpawnCircularTimer(
+    graphics: Graphics,
+    entitySize: number,
+    spawnProgress: number,
+    ownerColor: number
+  ): void {
+    const cx = 0;
+    const cy = 0;
+    const radius = entitySize * 0.5;
+
+    // Background track: always drawn as a full circle
+    graphics.arc(cx, cy, radius, 0, 2 * Math.PI);
+    graphics.stroke({ color: ownerColor, width: TIMER_STROKE_WIDTH, alpha: TIMER_BG_ALPHA });
+
+    // Foreground arc: drawn only when progress > 0
+    if (spawnProgress > 0) {
+      const endAngle = TIMER_START_ANGLE + (2 * Math.PI * spawnProgress);
+      graphics.arc(cx, cy, radius, TIMER_START_ANGLE, endAngle);
+      graphics.stroke({ color: ownerColor, width: TIMER_STROKE_WIDTH, alpha: TIMER_FG_ALPHA });
     }
   }
 

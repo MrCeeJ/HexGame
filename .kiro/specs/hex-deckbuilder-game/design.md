@@ -4,7 +4,7 @@
 
 A real-time hex-based deckbuilder card game built with TypeScript and PixiJS. Players design custom cards, build decks, choose a castle type, and battle an AI opponent on a tilted hexagonal grid. The game uses a component-based architecture with a central game loop processing simultaneous actions from both the player and AI at fixed tick intervals.
 
-The system is organized as a single-page web application with distinct scene states (Main Menu, Card Designer, Deck Builder, Game Session). The game session uses a fixed-timestep loop for deterministic simulation with PixiJS v8 (ESM-only, imported directly from `'pixi.js'`) providing hardware-accelerated 2D rendering of the hex board with pointy-top hexagons and tilted perspective projection.
+The system is organized as a single-page web application with distinct scene states (Main Menu, Card Designer, Deck Builder, Deck Selection, Map Selection, Game Session, Victory Screen). The game session uses a fixed-timestep loop for deterministic simulation with PixiJS v8 (ESM-only, imported directly from `'pixi.js'`) providing hardware-accelerated 2D rendering of the hex board with pointy-top hexagons and tilted perspective projection.
 
 ### Key Design Decisions
 
@@ -34,8 +34,10 @@ graph TB
         MM[Main Menu Scene]
         CD[Card Designer Scene]
         DB[Deck Builder Scene]
+        DS2[Deck Selection Scene]
         MS[Map Selection Scene]
         GS[Game Session Scene]
+        VS[Victory Scene]
     end
 
     subgraph Game Systems
@@ -57,8 +59,10 @@ graph TB
     SM --> MM
     SM --> CD
     SM --> DB
+    SM --> DS2
     SM --> MS
     SM --> GS
+    SM --> VS
     GS --> GL
     GL --> RS
     GL --> BS
@@ -106,6 +110,14 @@ Each scene follows a consistent PixiJS container lifecycle:
 - **`exit()`** — Calls `destroyUI()` which calls `container.destroy({ children: true })` to clean up all GPU resources and remove from stage.
 
 The `app` reference is obtained from `(window as any).__PIXI_APP__`.
+
+### Deck Selection Scene
+
+When the player selects "Play Game" from the main menu, the Deck Selection Scene displays all saved decks as selectable items. Each deck entry shows the deck name and castle type. If no saved decks exist, a message is displayed indicating the player must create a deck first, and navigation stays on the main menu (Requirement 1.6). Selecting a deck advances to the Map Selection Scene.
+
+### Map Selection Scene
+
+After choosing a deck, the Map Selection Scene displays all available maps loaded from `maps.json` by name. Each map entry is a clickable option. Selecting a map initializes and starts the Game Session with the chosen deck and map. A back button returns the player to the Deck Selection Scene. If no valid maps are available (missing or invalid `maps.json`), the system falls back to a procedurally generated board (Requirement 14.7).
 
 ### Game Session UI Overlay
 

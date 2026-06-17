@@ -7,6 +7,7 @@ import {
 } from '../core/types';
 import { hexesWithinRadius, hexDistance, coordToKey } from '../core/hex-utils';
 import { TERRAIN_TO_RESOURCE } from '../core/constants';
+import { isTerrainValidForCard } from '../core/terrain-validation';
 
 /**
  * Determines if the AI castle health is below the emergency threshold (30%).
@@ -90,6 +91,7 @@ function findResourceBuildingPlacement(
 
     const cell = state.board.cells.get(key);
     if (!cell) continue;
+    if (!isTerrainValidForCard(cell.terrain, card)) continue;
 
     const matchCount = countMatchingResources(
       state,
@@ -117,6 +119,7 @@ function findResourceBuildingPlacement(
  */
 function findUnitBuildingPlacement(
   state: GameState,
+  card: CardDefinition,
   occupiedCells: Set<string>
 ): HexCoord | null {
   const aiCastlePos = state.players.ai.castle.position;
@@ -144,6 +147,7 @@ function findUnitBuildingPlacement(
 
     const cell = state.board.cells.get(key);
     if (!cell) continue;
+    if (!isTerrainValidForCard(cell.terrain, card)) continue;
 
     if (emergency) {
       // In emergency mode, only consider cells within 2 hex of AI castle
@@ -204,7 +208,7 @@ export function findBestPlacementCell(
   if (card.type === 'building') {
     return findResourceBuildingPlacement(state, card, occupiedCells);
   } else if (card.type === 'unit-producing') {
-    return findUnitBuildingPlacement(state, occupiedCells);
+    return findUnitBuildingPlacement(state, card, occupiedCells);
   }
 
   return null;

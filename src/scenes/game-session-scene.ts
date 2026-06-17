@@ -30,8 +30,10 @@ import type { VictoryScene } from './victory-scene';
 import { GameLoop } from '../core/game-loop';
 import { GameSessionConfig, initializeGameSession } from '../core/game-session';
 import { playCard, PlayResult } from '../core/card-play';
+import { isTerrainValidForCard } from '../core/terrain-validation';
 import { HexRenderer } from '../rendering/hex-renderer';
 import { EntityRenderer } from '../rendering/entity-renderer';
+import { PlacementPreview } from '../rendering/placement-preview';
 import { ResourceSystem } from '../systems/resource-system';
 import { BuildingSystem } from '../systems/building-system';
 import { DrawSystem } from '../systems/draw-system';
@@ -73,6 +75,7 @@ export class GameSessionScene implements Scene {
   private gameLoop: GameLoop | null = null;
   private hexRenderer: HexRenderer | null = null;
   private entityRenderer: EntityRenderer | null = null;
+  private placementPreview: PlacementPreview | null = null;
   private gameState: GameState | null = null;
   private stageContainer: Container | null = null;
 
@@ -136,6 +139,9 @@ export class GameSessionScene implements Scene {
 
     this.entityRenderer = new EntityRenderer(this.hexRenderer, entityContainer);
 
+    // Initialize PlacementPreview for terrain-aware placement validation
+    this.placementPreview = new PlacementPreview(this.hexRenderer);
+
     // Make the hex container interactive for click handling
     hexContainer.eventMode = 'static';
     hexContainer.hitArea = { contains: () => true }; // capture all clicks
@@ -196,6 +202,7 @@ export class GameSessionScene implements Scene {
     }
     this.hexRenderer = null;
     this.entityRenderer = null;
+    this.placementPreview = null;
     this.gameState = null;
     this.cardPlayPhase = { type: 'idle' };
     this.validPlacementCells = [];
@@ -255,7 +262,7 @@ export class GameSessionScene implements Scene {
     this.cardPlayPhase = { type: 'card-selected', card, handIndex };
 
     // Calculate valid placement cells for preview
-    this.validPlacementCells = this.computeValidPlacementCells();
+    this.validPlacementCells = this.computeValidPlacementCells(card);
 
     // Show placement preview on hex renderer
     if (this.hexRenderer && this.validPlacementCells.length > 0) {
@@ -269,6 +276,36 @@ export class GameSessionScene implements Scene {
   deselectCard(): void {
     this.cardPlayPhase = { type: 'idle' };
     this.validPlacementCells = [];
+  }
+
+  /**
+   * Manually start the game (transition from 'waiting-for-first-card' to 'active').
+   * Alternative to playing a card to begin.
+   */
+  startGame(): void {
+    if (!this.gameState || this.gameState.status !== 'waiting-for-first-card') return;
+
+    this.gameState = { ...this.gameState, status: 'active' };
+
+    // Restart game loop with the active state
+    if (this.gameLoop) {
+      this.gameLoop.stop();
+    }
+    this.gameLoop = new GameLoop(this.gameState, [
+      new ResourceSystem(),
+      new BuildingSystem(),
+      new DrawSystem(),
+      new PathfindingSystem(),
+      new MovementSystem(),
+      new CombatSystem(),
+      new AISystem(),
+      new WinConditionSystem(),
+    ]);
+    this.gameLoop.onRender((state: GameState, _interpolation: number) => {
+      this.gameState = state;
+      this.renderFrame();
+    });
+    this.gameLoop.start();
   }
 
   /**
@@ -429,11 +466,21 @@ export class GameSessionScene implements Scene {
 
   /**
    * Compute valid placement cells for the currently selected card.
-   * Valid cells are: in player territory or neutral, unoccupied.
+   * Delegates to PlacementPreview.getValidPlacementCells() which applies
+   * terrain-aware filtering for resource buildings in addition to
+   * existing placement rules (unoccupied, not enemy territory, sufficient resources).
+   *
+   * Validates: Requirements 3.1, 3.2, 3.4
    */
-  private computeValidPlacementCells(): HexCoord[] {
+  private computeValidPlacementCells(card: CardDefinition): HexCoord[] {
     if (!this.gameState) return [];
 
+    // Use PlacementPreview for full terrain-aware validation when available
+    if (this.placementPreview) {
+      return this.placementPreview.getValidPlacementCells(this.gameState, card, 'player');
+    }
+
+    // Fallback: basic validation without terrain-aware filtering
     const validCells: HexCoord[] = [];
     const board = this.gameState.board;
 
@@ -444,6 +491,9 @@ export class GameSessionScene implements Scene {
       // Skip AI territory
       const key = `${cell.coord.q},${cell.coord.r}`;
       if (board.aiTerritory.has(key)) return;
+
+      // Skip cells that fail terrain restriction
+      if (!isTerrainValidForCard(cell.terrain, card)) return;
 
       validCells.push(cell.coord);
     });
@@ -462,6 +512,13 @@ export class GameSessionScene implements Scene {
       ...this.gameState.buildings,
       ...this.gameState.units,
     ]);
+
+    // Re-render placement preview after renderBoard clears the hex container.
+    // showPlacementPreview adds overlays to the hex container, so they must be
+    // redrawn every frame after the board is re-rendered.
+    if (this.cardPlayPhase.type === 'card-selected' && this.validPlacementCells.length > 0) {
+      this.hexRenderer.showPlacementPreview(this.validPlacementCells, true);
+    }
 
     // Render entities
     this.entityRenderer.renderEntities(
@@ -500,17 +557,40 @@ export class GameSessionScene implements Scene {
     const screenW = (typeof window !== 'undefined' ? window.innerWidth : 800);
     const screenH = (typeof window !== 'undefined' ? window.innerHeight : 600);
 
-    // --- Waiting for First Card Phase: Show prompt ---
+    // --- Waiting for First Card Phase: Show prompt + Start button ---
     if (this.gameState.status === 'waiting-for-first-card') {
       // Instruction text
       const instruction = new Text({
-        text: 'Play a card to begin!',
+        text: 'Play a card or click Start to begin!',
         style: { fontFamily: 'Arial', fontSize: 20, fill: 0xffffff, align: 'center' },
       });
       instruction.anchor.set(0.5, 0);
       instruction.x = screenW / 2;
       instruction.y = 10;
       this.uiContainer.addChild(instruction);
+
+      // Start button
+      const startBtn = new Graphics();
+      const btnWidth = 140;
+      const btnHeight = 40;
+      const btnX = screenW / 2 - btnWidth / 2;
+      const btnY = 40;
+      startBtn.roundRect(btnX, btnY, btnWidth, btnHeight, 8);
+      startBtn.fill({ color: 0x336633 });
+      startBtn.stroke({ color: 0x66aa66, width: 2 });
+      startBtn.eventMode = 'static';
+      startBtn.cursor = 'pointer';
+      startBtn.on('pointerdown', () => this.startGame());
+      this.uiContainer.addChild(startBtn);
+
+      const startLabel = new Text({
+        text: 'Start Game',
+        style: { fontFamily: 'Arial', fontSize: 18, fill: 0xffffff, align: 'center' },
+      });
+      startLabel.anchor.set(0.5);
+      startLabel.x = screenW / 2;
+      startLabel.y = btnY + btnHeight / 2;
+      this.uiContainer.addChild(startLabel);
     }
 
     // --- Active Game: Show hand + resources ---

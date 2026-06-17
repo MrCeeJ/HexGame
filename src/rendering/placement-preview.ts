@@ -3,10 +3,47 @@ import {
   GameState,
   CardDefinition,
   PlayerId,
+  ResourceType,
+  HexBoard,
 } from '../core/types';
-import { coordToKey, hexNeighbors } from '../core/hex-utils';
+import { coordToKey, hexNeighbors, hexDistance } from '../core/hex-utils';
+import { terrainToResource } from '../core/terrain-utils';
+import { isTerrainValidForCard } from '../core/terrain-validation';
 import { HexRenderer } from './hex-renderer';
 import { Graphics, Container } from 'pixi.js';
+
+/**
+ * Checks if at least one hex cell within the given radius of the center coord
+ * has terrain that maps to a resource type matching any of the provided harvestEntries.
+ *
+ * Uses hexDistance() to determine which cells are within the radius, and
+ * terrainToResource() to map each cell's terrain to a resource type for comparison.
+ *
+ * Validates: Requirements 3.1, 3.4, 3.5, 3.7
+ */
+export function hasMatchingTerrainInRadius(
+  center: HexCoord,
+  radius: number,
+  harvestEntries: { resourceType: ResourceType; harvestRate: number }[],
+  board: HexBoard
+): boolean {
+  // Build set of resource types we're looking for
+  const targetResources = new Set<ResourceType>(
+    harvestEntries.map((entry) => entry.resourceType)
+  );
+
+  // Iterate over all cells on the board and check those within radius
+  for (const [, cell] of board.cells) {
+    if (hexDistance(center, cell.coord) <= radius) {
+      const resource = terrainToResource(cell.terrain);
+      if (resource !== null && targetResources.has(resource)) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
 
 /**
  * PlacementPreview - manages placement preview overlays and validation
@@ -157,6 +194,27 @@ export class PlacementPreview {
         return;
       }
 
+      // Must satisfy terrain restriction
+      if (!isTerrainValidForCard(cell.terrain, card)) {
+        return;
+      }
+
+      // Terrain-aware placement filter for resource buildings (Requirements 3.1, 3.2, 3.3, 3.5, 3.6, 3.7)
+      // Resource buildings (type === 'building' with non-empty harvestEntries) must have
+      // at least one cell within harvestRadius that has matching terrain.
+      // Unit-producing buildings skip this filter entirely.
+      if (card.type === 'building' && card.harvestEntries.length > 0) {
+        const matchesTerrainRequirement = hasMatchingTerrainInRadius(
+          cell.coord,
+          card.harvestRadius,
+          card.harvestEntries,
+          state.board
+        );
+        if (!matchesTerrainRequirement) {
+          return; // skip this cell — no matching terrain within harvest radius
+        }
+      }
+
       if (hasLargeAttribute) {
         // For Large cards, check that at least 1-2 adjacent cells are also available
         const adjacentCells = hexNeighbors(cell.coord);
@@ -263,6 +321,11 @@ export class PlacementPreview {
 
     // Cell must be unoccupied
     if (cell.entityId !== null) {
+      return false;
+    }
+
+    // Must satisfy terrain restriction
+    if (!isTerrainValidForCard(cell.terrain, card)) {
       return false;
     }
 

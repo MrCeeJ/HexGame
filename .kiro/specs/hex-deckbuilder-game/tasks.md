@@ -466,14 +466,14 @@ A real-time hex-based deckbuilder card game built with TypeScript and PixiJS. Im
     - Keep the existing "Continue" button to return to Main Menu
     - _Requirements: 10.3, 10.4, 10.5_
 
-  - [ ]* 16.8 Write unit tests for match statistics tracking
+  - [x] 16.8 Write unit tests for match statistics tracking
     - In `src/core/card-play.test.ts`, add test verifying `buildingsProduced` increments on successful card play
     - In `src/systems/building-system.test.ts`, add test verifying `unitsProduced` increments on unit spawn
     - In `src/systems/combat-system.test.ts`, add test verifying `totalDamageDealt` increments by correct damage amount
     - In `src/core/game-session.test.ts`, add test verifying `matchStatistics` is initialized with zeroed counters
     - _Requirements: 10.3_
 
-  - [ ]* 16.9 Write unit tests for victory scene results table rendering
+  - [x] 16.9 Write unit tests for victory scene results table rendering
     - In `src/scenes/victory-scene.test.ts`, add tests verifying:
       - Results table renders all four statistics rows (Buildings Produced, Units Produced, Total Damage Dealt, Game Length)
       - Player values appear on left, AI values on right

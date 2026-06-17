@@ -39,9 +39,14 @@ function createTestMap(): MapDefinition {
       cells.push({ coord: { q, r }, terrain: 'grass' });
     }
   }
-  // Add some resource cells
+  // Add some resource cells in AI territory
   cells.find(c => c.coord.q === 0 && c.coord.r === -4)!.terrain = 'food';
   cells.find(c => c.coord.q === 1 && c.coord.r === -3)!.terrain = 'trees';
+  // Add food terrain in player territory so Food-harvesting buildings can be placed
+  cells.find(c => c.coord.q === 1 && c.coord.r === 1)!.terrain = 'food';
+  cells.find(c => c.coord.q === 2 && c.coord.r === 1)!.terrain = 'food';
+  cells.find(c => c.coord.q === -1 && c.coord.r === 2)!.terrain = 'food';
+  cells.find(c => c.coord.q === 0 && c.coord.r === 3)!.terrain = 'food';
 
   return {
     id: 'test-map',

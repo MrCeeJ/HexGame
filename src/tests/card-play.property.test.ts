@@ -127,13 +127,15 @@ function createCardPlayGameState(options: {
     }
   } else {
     // Default: create a small grid of unoccupied cells
+    // Use gold-vein terrain so the default test cards (Gold-harvesting buildings) pass
+    // terrain validation. Tests that need grass terrain should provide custom boardCells.
     for (let q = -3; q <= 3; q++) {
       for (let r = -3; r <= 3; r++) {
         const key = coordToKey({ q, r });
         cells.set(key, {
           coord: { q, r },
-          terrain: 'grass',
-          resource: null,
+          terrain: 'gold-vein',
+          resource: 'Gold',
           resourceAmount: 100,
           entityId: null,
         });
@@ -380,8 +382,8 @@ describe('Card Play Property Tests', () => {
               for (let cr = -3; cr <= 3; cr++) {
                 cells.push({
                   coord: { q: cq, r: cr },
-                  terrain: 'grass',
-                  resource: null,
+                  terrain: 'gold-vein',
+                  resource: 'Gold',
                   resourceAmount: 100,
                   entityId: cq === q && cr === r ? 'existing-building' : null,
                 });
@@ -618,8 +620,8 @@ describe('Card Play Property Tests', () => {
                 for (let cr = -3; cr <= 3; cr++) {
                   cells.push({
                     coord: { q: cq, r: cr },
-                    terrain: 'grass',
-                    resource: null,
+                    terrain: 'gold-vein',
+                    resource: 'Gold',
                     resourceAmount: 100,
                     entityId: cq === 0 && cr === 0 ? 'blocker' : null,
                   });

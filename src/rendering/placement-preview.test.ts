@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import * as fc from 'fast-check';
 import { PlacementPreview } from './placement-preview';
 import { HexRenderer } from './hex-renderer';
 import {
@@ -10,7 +11,10 @@ import {
   PlayerState,
   ResourcePool,
   PlayerId,
+  TerrainType,
+  ResourceType,
 } from '../core/types';
+import { isTerrainValidForCard } from '../core/terrain-validation';
 import { coordToKey } from '../core/hex-utils';
 
 // --- Test Helpers ---
@@ -78,10 +82,10 @@ function createTestBoard(
   };
 }
 
-function createTestCell(q: number, r: number, entityId: string | null = null): HexCell {
+function createTestCell(q: number, r: number, entityId: string | null = null, terrain: string = 'gold-vein'): HexCell {
   return {
     coord: { q, r },
-    terrain: 'grass',
+    terrain: terrain as any,
     resource: null,
     resourceAmount: 0,
     entityId,
@@ -351,6 +355,147 @@ describe('PlacementPreview', () => {
       // No valid cells because the isolated cell has no adjacent cells on the board
       expect(result.length).toBe(0);
     });
+
+    describe('terrain-aware placement', () => {
+      it('resource building with single harvest entry filters to matching terrain only', () => {
+        // Board has food terrain cells and non-food terrain cells
+        // Resource building harvesting Food should only be valid on food terrain cells
+        // that also have food terrain within harvestRadius
+        const cells = [
+          createTestCell(0, 0, null, 'food'),      // food terrain - valid for Food harvest
+          createTestCell(1, 0, null, 'food'),      // food terrain - valid for Food harvest
+          createTestCell(0, 1, null, 'trees'),     // trees terrain - NOT valid for Food harvest
+          createTestCell(-1, 1, null, 'gold-vein'), // gold-vein terrain - NOT valid for Food harvest
+        ];
+        const board = createTestBoard(cells, ['0,0', '1,0', '0,1', '-1,1'], []);
+        const state = createTestGameState({ board, playerResources: { Gold: 10 } });
+        const card = createTestCard({
+          costAmount: 5,
+          harvestRadius: 2,
+          harvestEntries: [{ resourceType: 'Food', harvestRate: 3 }],
+        });
+
+        const result = preview.getValidPlacementCells(state, card, 'player');
+        const keys = result.map((c) => coordToKey(c));
+
+        // Only food terrain cells should be valid (isTerrainValidForCard requires matching terrain)
+        expect(keys).toContain('0,0');
+        expect(keys).toContain('1,0');
+        expect(keys).not.toContain('0,1');   // trees terrain doesn't match Food
+        expect(keys).not.toContain('-1,1');  // gold-vein terrain doesn't match Food
+      });
+
+      it('resource building with multiple harvest entries allows OR-matching', () => {
+        // Card harvests both Food and Wood
+        // Both food and trees terrain cells should be valid
+        const cells = [
+          createTestCell(0, 0, null, 'food'),       // food terrain - matches Food harvest entry
+          createTestCell(1, 0, null, 'trees'),      // trees terrain - matches Wood harvest entry
+          createTestCell(0, 1, null, 'stone'),      // stone terrain - matches neither
+          createTestCell(-1, 0, null, 'gold-vein'), // gold-vein - matches neither
+        ];
+        const board = createTestBoard(cells, ['0,0', '1,0', '0,1', '-1,0'], []);
+        const state = createTestGameState({ board, playerResources: { Gold: 10 } });
+        const card = createTestCard({
+          costAmount: 5,
+          harvestRadius: 2,
+          harvestEntries: [
+            { resourceType: 'Food', harvestRate: 3 },
+            { resourceType: 'Wood', harvestRate: 2 },
+          ],
+        });
+
+        const result = preview.getValidPlacementCells(state, card, 'player');
+        const keys = result.map((c) => coordToKey(c));
+
+        // food terrain matches Food entry, trees terrain matches Wood entry
+        expect(keys).toContain('0,0');
+        expect(keys).toContain('1,0');
+        // stone terrain matches neither Food nor Wood
+        expect(keys).not.toContain('0,1');
+        expect(keys).not.toContain('-1,0');
+      });
+
+      it('no matching terrain produces empty valid cell set', () => {
+        // Board has only grass cells, resource card looking for Gold
+        // isTerrainValidForCard will reject grass for resource buildings
+        const cells = [
+          createTestCell(0, 0, null, 'grass'),
+          createTestCell(1, 0, null, 'grass'),
+          createTestCell(0, 1, null, 'grass'),
+        ];
+        const board = createTestBoard(cells, ['0,0', '1,0', '0,1'], []);
+        const state = createTestGameState({ board, playerResources: { Gold: 10 } });
+        const card = createTestCard({
+          costAmount: 5,
+          harvestRadius: 2,
+          harvestEntries: [{ resourceType: 'Gold', harvestRate: 2 }],
+        });
+
+        const result = preview.getValidPlacementCells(state, card, 'player');
+
+        expect(result).toEqual([]);
+      });
+
+      it('unit-producing card returns same results as before (regression)', () => {
+        // Unit-producing cards should bypass terrain filtering entirely
+        // They are valid on grass terrain only (from isTerrainValidForCard)
+        const cells = [
+          createTestCell(0, 0, null, 'grass'),
+          createTestCell(1, 0, null, 'grass'),
+          createTestCell(0, 1, null, 'food'),
+          createTestCell(-1, 1, null, 'trees'),
+        ];
+        const board = createTestBoard(cells, ['0,0', '1,0', '0,1', '-1,1'], []);
+        const state = createTestGameState({ board, playerResources: { Gold: 10 } });
+        const card = createTestCard({
+          type: 'unit-producing',
+          costAmount: 5,
+          harvestEntries: [],
+          harvestRadius: 0,
+        });
+
+        const result = preview.getValidPlacementCells(state, card, 'player');
+        const keys = result.map((c) => coordToKey(c));
+
+        // Unit-producing only goes on grass — no terrain harvest filtering applied
+        expect(keys).toContain('0,0');
+        expect(keys).toContain('1,0');
+        // Non-grass cells rejected by isTerrainValidForCard
+        expect(keys).not.toContain('0,1');
+        expect(keys).not.toContain('-1,1');
+        expect(result.length).toBe(2);
+      });
+
+      it('harvestRadius = 0 checks only the placement cell itself', () => {
+        // With harvestRadius = 0, only the placement cell's own terrain is checked
+        // for matching harvest entries (via hasMatchingTerrainInRadius)
+        // The center cell at (0,0) is gold-vein and matches Gold harvest entry
+        // The neighbor at (1,0) is food and does NOT match Gold harvest entry
+        const cells = [
+          createTestCell(0, 0, null, 'gold-vein'),  // matches Gold - valid
+          createTestCell(1, 0, null, 'food'),       // doesn't match Gold - invalid (even though neighbor has gold)
+          createTestCell(0, 1, null, 'gold-vein'),  // matches Gold - valid
+        ];
+        const board = createTestBoard(cells, ['0,0', '1,0', '0,1'], []);
+        const state = createTestGameState({ board, playerResources: { Gold: 10 } });
+        const card = createTestCard({
+          costAmount: 5,
+          harvestRadius: 0,
+          harvestEntries: [{ resourceType: 'Gold', harvestRate: 2 }],
+        });
+
+        const result = preview.getValidPlacementCells(state, card, 'player');
+        const keys = result.map((c) => coordToKey(c));
+
+        // With radius=0, only cells whose own terrain matches are valid
+        expect(keys).toContain('0,0');    // gold-vein → Gold matches
+        expect(keys).toContain('0,1');    // gold-vein → Gold matches
+        // food terrain doesn't match Gold, and radius=0 means no neighbors checked
+        expect(keys).not.toContain('1,0');
+        expect(result.length).toBe(2);
+      });
+    });
   });
 
   describe('getMultiCellPreview', () => {
@@ -447,6 +592,226 @@ describe('PlacementPreview', () => {
       const result = preview.getMultiCellPreview({ q: 99, r: 99 }, card, state, 'player');
 
       expect(result.valid).toBe(false);
+    });
+  });
+
+  describe('terrain filtering in getValidPlacementCells', () => {
+    /**
+     * Unit tests validating that the terrain restriction filter in getValidPlacementCells
+     * excludes cells with invalid terrain for both unit-producing and resource building cards.
+     *
+     * Validates: Requirements 3.1, 3.2
+     */
+
+    it('excludes cells with invalid terrain for unit-producing cards', () => {
+      // Unit-producing cards can only be placed on grass terrain
+      const cells = [
+        createTestCell(0, 0, null, 'grass'),        // valid for unit-producing
+        createTestCell(1, 0, null, 'food'),         // invalid - not grass
+        createTestCell(0, 1, null, 'trees'),        // invalid - not grass
+        createTestCell(-1, 1, null, 'stone'),       // invalid - not grass
+        createTestCell(1, -1, null, 'iron'),        // invalid - not grass
+        createTestCell(-1, 0, null, 'gold-vein'),   // invalid - not grass
+        createTestCell(0, -1, null, 'mana-crystal'),// invalid - not grass
+      ];
+      const allKeys = cells.map(c => coordToKey(c.coord));
+      const board = createTestBoard(cells, allKeys, []);
+      const state = createTestGameState({ board, playerResources: { Gold: 10 } });
+      const card = createTestCard({
+        type: 'unit-producing',
+        costAmount: 5,
+        harvestEntries: [],
+        harvestRadius: 0,
+      });
+
+      const result = preview.getValidPlacementCells(state, card, 'player');
+      const resultKeys = result.map(c => coordToKey(c));
+
+      // Only the grass cell should be valid
+      expect(resultKeys).toContain('0,0');
+      expect(resultKeys).not.toContain('1,0');
+      expect(resultKeys).not.toContain('0,1');
+      expect(resultKeys).not.toContain('-1,1');
+      expect(resultKeys).not.toContain('1,-1');
+      expect(resultKeys).not.toContain('-1,0');
+      expect(resultKeys).not.toContain('0,-1');
+      expect(result.length).toBe(1);
+    });
+
+    it('excludes cells with invalid terrain for resource buildings', () => {
+      // Resource building with Wood harvest entry can only be placed on trees terrain
+      const cells = [
+        createTestCell(0, 0, null, 'trees'),        // valid - trees → Wood matches
+        createTestCell(1, 0, null, 'trees'),        // valid - trees → Wood matches
+        createTestCell(0, 1, null, 'food'),         // invalid - food → Food, doesn't match Wood
+        createTestCell(-1, 1, null, 'grass'),       // invalid - grass → null
+        createTestCell(1, -1, null, 'iron'),        // invalid - iron → Metal, doesn't match Wood
+        createTestCell(-1, 0, null, 'gold-vein'),   // invalid - gold-vein → Gold, doesn't match Wood
+      ];
+      const allKeys = cells.map(c => coordToKey(c.coord));
+      const board = createTestBoard(cells, allKeys, []);
+      const state = createTestGameState({ board, playerResources: { Gold: 10 } });
+      const card = createTestCard({
+        type: 'building',
+        costAmount: 5,
+        harvestRadius: 2,
+        harvestEntries: [{ resourceType: 'Wood', harvestRate: 3 }],
+      });
+
+      const result = preview.getValidPlacementCells(state, card, 'player');
+      const resultKeys = result.map(c => coordToKey(c));
+
+      // Only trees terrain cells should be valid
+      expect(resultKeys).toContain('0,0');
+      expect(resultKeys).toContain('1,0');
+      expect(resultKeys).not.toContain('0,1');
+      expect(resultKeys).not.toContain('-1,1');
+      expect(resultKeys).not.toContain('1,-1');
+      expect(resultKeys).not.toContain('-1,0');
+      expect(result.length).toBe(2);
+    });
+
+    it('returns empty result when no cells satisfy terrain restrictions', () => {
+      // All cells are stone terrain, but card requires Food (food terrain)
+      const cells = [
+        createTestCell(0, 0, null, 'stone'),
+        createTestCell(1, 0, null, 'stone'),
+        createTestCell(0, 1, null, 'iron'),
+        createTestCell(-1, 1, null, 'gold-vein'),
+      ];
+      const allKeys = cells.map(c => coordToKey(c.coord));
+      const board = createTestBoard(cells, allKeys, []);
+      const state = createTestGameState({ board, playerResources: { Gold: 10 } });
+      const card = createTestCard({
+        type: 'building',
+        costAmount: 5,
+        harvestRadius: 2,
+        harvestEntries: [{ resourceType: 'Food', harvestRate: 3 }],
+      });
+
+      const result = preview.getValidPlacementCells(state, card, 'player');
+
+      expect(result).toEqual([]);
+    });
+
+    describe('Property 4: Placement preview only contains terrain-valid cells', () => {
+      /**
+       * For any game state, any card, and any player, every cell returned by
+       * getValidPlacementCells satisfies isTerrainValidForCard(cell.terrain, card) === true.
+       *
+       * **Validates: Requirements 3.1, 3.2**
+       */
+
+      const ALL_TERRAINS: TerrainType[] = ['grass', 'food', 'trees', 'stone', 'iron', 'gold-vein', 'mana-crystal'];
+      const ALL_RESOURCES: ResourceType[] = ['Food', 'Wood', 'Stone', 'Metal', 'Gold', 'Mana'];
+
+      const arbTerrain = fc.constantFrom<TerrainType>(...ALL_TERRAINS);
+      const arbResourceType = fc.constantFrom<ResourceType>(...ALL_RESOURCES);
+
+      const arbHarvestEntry = fc.record({
+        resourceType: arbResourceType,
+        harvestRate: fc.integer({ min: 1, max: 5 }),
+      });
+
+      /** Generate a card (either unit-producing or resource building) */
+      const arbCard: fc.Arbitrary<CardDefinition> = fc.oneof(
+        // Resource building
+        fc.tuple(
+          fc.array(arbHarvestEntry, { minLength: 1, maxLength: 3 }),
+          fc.integer({ min: 0, max: 3 }),
+          arbResourceType,
+          fc.integer({ min: 1, max: 5 }),
+        ).map(([harvestEntries, harvestRadius, costType, costAmount]) => ({
+          id: 'resource-card',
+          name: 'Resource Building',
+          type: 'building' as const,
+          costType,
+          costAmount,
+          visualAppearance: 'building-01',
+          harvestRadius,
+          harvestEntries,
+          unitSpawnRate: 0,
+          unitHealth: 0,
+          unitAttackDamage: 0,
+          unitMovementSpeed: 0,
+          attributes: [] as string[],
+        })),
+        // Unit-producing building
+        fc.tuple(
+          arbResourceType,
+          fc.integer({ min: 1, max: 5 }),
+        ).map(([costType, costAmount]) => ({
+          id: 'unit-card',
+          name: 'Unit Building',
+          type: 'unit-producing' as const,
+          costType,
+          costAmount,
+          visualAppearance: 'barracks-01',
+          harvestRadius: 0,
+          harvestEntries: [] as { resourceType: ResourceType; harvestRate: number }[],
+          unitSpawnRate: 10,
+          unitHealth: 50,
+          unitAttackDamage: 10,
+          unitMovementSpeed: 2,
+          attributes: [] as string[],
+        })),
+      );
+
+      /** Generate a board with 3-8 unique cells of random terrains */
+      const arbBoardCells = fc.integer({ min: 3, max: 8 }).chain((numCells) =>
+        fc.tuple(
+          fc.uniqueArray(
+            fc.tuple(
+              fc.integer({ min: -3, max: 3 }),
+              fc.integer({ min: -3, max: 3 }),
+            ),
+            { minLength: numCells, maxLength: numCells, comparator: (a, b) => a[0] === b[0] && a[1] === b[1] }
+          ),
+          fc.array(arbTerrain, { minLength: numCells, maxLength: numCells }),
+        ).map(([coordPairs, terrains]) =>
+          coordPairs.map(([q, r], i): HexCell => ({
+            coord: { q, r },
+            terrain: terrains[i],
+            resource: null,
+            resourceAmount: 0,
+            entityId: null,
+          }))
+        )
+      );
+
+      const arbPlayerId = fc.constantFrom<PlayerId>('player', 'ai');
+
+      it('every returned cell satisfies isTerrainValidForCard', () => {
+        fc.assert(
+          fc.property(
+            arbBoardCells,
+            arbCard,
+            arbPlayerId,
+            (cells, card, playerId) => {
+              const allKeys = cells.map(c => coordToKey(c.coord));
+              const board = createTestBoard(cells, allKeys, []);
+              // Provide abundant resources so resource checks don't interfere
+              const state = createTestGameState({
+                board,
+                playerResources: { Food: 100, Wood: 100, Stone: 100, Metal: 100, Gold: 100, Mana: 100 },
+              });
+              // Also ensure the AI player has resources (for when playerId === 'ai')
+              state.players.ai.resources = { Food: 100, Wood: 100, Stone: 100, Metal: 100, Gold: 100, Mana: 100 };
+
+              const validCells = preview.getValidPlacementCells(state, card, playerId);
+
+              // Every returned cell must satisfy terrain validation
+              for (const coord of validCells) {
+                const key = coordToKey(coord);
+                const cell = state.board.cells.get(key);
+                expect(cell).toBeDefined();
+                expect(isTerrainValidForCard(cell!.terrain, card)).toBe(true);
+              }
+            }
+          ),
+          { numRuns: 200 }
+        );
+      });
     });
   });
 });

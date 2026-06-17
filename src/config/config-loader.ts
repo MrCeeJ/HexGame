@@ -47,9 +47,6 @@ function isValidMap(map: unknown): map is MapDefinition {
 
   const size = m.size;
 
-  // Size must be odd (per design: rectangular board with odd column count)
-  if (size % 2 === 0) return false;
-
   // Must have at least one cell
   if (m.cells.length === 0) return false;
 

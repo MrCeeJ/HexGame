@@ -2,1371 +2,838 @@
   {
     "id": "map-greenfield",
     "name": "Greenfield Valley",
-    "size": 15,
+    "size": 16,
     "cells": [
       {
-        "coord": {
-          "q": -7,
-          "r": -6
-        },
+        "coord": { "q": -8, "r": -6 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": -6,
-          "r": -6
-        },
+        "coord": { "q": -7, "r": -6 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -6, "r": -6 },
         "terrain": "mana-crystal"
       },
       {
-        "coord": {
-          "q": -5,
-          "r": -6
-        },
+        "coord": { "q": -5, "r": -6 },
         "terrain": "stone"
       },
       {
-        "coord": {
-          "q": -4,
-          "r": -6
-        },
+        "coord": { "q": -4, "r": -6 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": -3,
-          "r": -6
-        },
+        "coord": { "q": -3, "r": -6 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": -2,
-          "r": -6
-        },
+        "coord": { "q": -2, "r": -6 },
         "terrain": "gold-vein"
       },
       {
-        "coord": {
-          "q": -1,
-          "r": -6
-        },
+        "coord": { "q": -1, "r": -6 },
         "terrain": "iron"
       },
       {
-        "coord": {
-          "q": 0,
-          "r": -6
-        },
+        "coord": { "q": 0, "r": -6 },
         "terrain": "mana-crystal"
       },
       {
-        "coord": {
-          "q": 1,
-          "r": -6
-        },
+        "coord": { "q": 1, "r": -6 },
         "terrain": "iron"
       },
       {
-        "coord": {
-          "q": 2,
-          "r": -6
-        },
+        "coord": { "q": 2, "r": -6 },
         "terrain": "gold-vein"
       },
       {
-        "coord": {
-          "q": 3,
-          "r": -6
-        },
+        "coord": { "q": 3, "r": -6 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": 4,
-          "r": -6
-        },
+        "coord": { "q": 4, "r": -6 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": 5,
-          "r": -6
-        },
+        "coord": { "q": 5, "r": -6 },
         "terrain": "stone"
       },
       {
-        "coord": {
-          "q": 6,
-          "r": -6
-        },
+        "coord": { "q": 6, "r": -6 },
         "terrain": "mana-crystal"
       },
       {
-        "coord": {
-          "q": 7,
-          "r": -6
-        },
+        "coord": { "q": 7, "r": -6 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": -7,
-          "r": -5
-        },
+        "coord": { "q": -8, "r": -5 },
+        "terrain": "food"
+      },
+      {
+        "coord": { "q": -7, "r": -5 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": -6,
-          "r": -5
-        },
+        "coord": { "q": -6, "r": -5 },
         "terrain": "stone"
       },
       {
-        "coord": {
-          "q": -5,
-          "r": -5
-        },
+        "coord": { "q": -5, "r": -5 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": -4,
-          "r": -5
-        },
+        "coord": { "q": -4, "r": -5 },
         "terrain": "gold-vein"
       },
       {
-        "coord": {
-          "q": -3,
-          "r": -5
-        },
+        "coord": { "q": -3, "r": -5 },
         "terrain": "iron"
       },
       {
-        "coord": {
-          "q": -2,
-          "r": -5
-        },
+        "coord": { "q": -2, "r": -5 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": -1,
-          "r": -5
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": 0,
-          "r": -5
-        },
+        "coord": { "q": -1, "r": -5 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 1,
-          "r": -5
-        },
+        "coord": { "q": 0, "r": -5 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 1, "r": -5 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": 2,
-          "r": -5
-        },
-        "terrain": "food"
+        "coord": { "q": 2, "r": -5 },
+        "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 3,
-          "r": -5
-        },
+        "coord": { "q": 3, "r": -5 },
         "terrain": "iron"
       },
       {
-        "coord": {
-          "q": 4,
-          "r": -5
-        },
+        "coord": { "q": 4, "r": -5 },
         "terrain": "gold-vein"
       },
       {
-        "coord": {
-          "q": 5,
-          "r": -5
-        },
+        "coord": { "q": 5, "r": -5 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": 6,
-          "r": -5
-        },
+        "coord": { "q": 6, "r": -5 },
         "terrain": "stone"
       },
       {
-        "coord": {
-          "q": 7,
-          "r": -5
-        },
+        "coord": { "q": 7, "r": -5 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": -7,
-          "r": -4
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": -6,
-          "r": -4
-        },
+        "coord": { "q": -8, "r": -4 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": -5,
-          "r": -4
-        },
-        "terrain": "iron"
-      },
-      {
-        "coord": {
-          "q": -4,
-          "r": -4
-        },
-        "terrain": "stone"
-      },
-      {
-        "coord": {
-          "q": -3,
-          "r": -4
-        },
+        "coord": { "q": -7, "r": -4 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": -2,
-          "r": -4
-        },
+        "coord": { "q": -6, "r": -4 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -5, "r": -4 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -4, "r": -4 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -3, "r": -4 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -2, "r": -4 },
         "terrain": "mana-crystal"
       },
       {
-        "coord": {
-          "q": -1,
-          "r": -4
-        },
+        "coord": { "q": -1, "r": -4 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 0,
-          "r": -4
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": 1,
-          "r": -4
-        },
+        "coord": { "q": 0, "r": -4 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 2,
-          "r": -4
-        },
+        "coord": { "q": 1, "r": -4 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 2, "r": -4 },
         "terrain": "mana-crystal"
       },
       {
-        "coord": {
-          "q": 3,
-          "r": -4
-        },
+        "coord": { "q": 3, "r": -4 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": 4,
-          "r": -4
-        },
+        "coord": { "q": 4, "r": -4 },
         "terrain": "stone"
       },
       {
-        "coord": {
-          "q": 5,
-          "r": -4
-        },
+        "coord": { "q": 5, "r": -4 },
         "terrain": "iron"
       },
       {
-        "coord": {
-          "q": 6,
-          "r": -4
-        },
+        "coord": { "q": 6, "r": -4 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": 7,
-          "r": -4
-        },
+        "coord": { "q": 7, "r": -4 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": -7,
-          "r": -3
-        },
+        "coord": { "q": -8, "r": -3 },
         "terrain": "stone"
       },
       {
-        "coord": {
-          "q": -6,
-          "r": -3
-        },
+        "coord": { "q": -7, "r": -3 },
+        "terrain": "stone"
+      },
+      {
+        "coord": { "q": -6, "r": -3 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": -5,
-          "r": -3
-        },
+        "coord": { "q": -5, "r": -3 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": -4,
-          "r": -3
-        },
+        "coord": { "q": -4, "r": -3 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": -3,
-          "r": -3
-        },
+        "coord": { "q": -3, "r": -3 },
         "terrain": "gold-vein"
       },
       {
-        "coord": {
-          "q": -2,
-          "r": -3
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": -1,
-          "r": -3
-        },
-        "terrain": "iron"
-      },
-      {
-        "coord": {
-          "q": 0,
-          "r": -3
-        },
+        "coord": { "q": -2, "r": -3 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 1,
-          "r": -3
-        },
+        "coord": { "q": -1, "r": -3 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 0, "r": -3 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 1, "r": -3 },
         "terrain": "iron"
       },
       {
-        "coord": {
-          "q": 2,
-          "r": -3
-        },
+        "coord": { "q": 2, "r": -3 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": 3,
-          "r": -3
-        },
+        "coord": { "q": 3, "r": -3 },
         "terrain": "gold-vein"
       },
       {
-        "coord": {
-          "q": 4,
-          "r": -3
-        },
+        "coord": { "q": 4, "r": -3 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 5,
-          "r": -3
-        },
-        "terrain": "trees"
+        "coord": { "q": 5, "r": -3 },
+        "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 6,
-          "r": -3
-        },
+        "coord": { "q": 6, "r": -3 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": 7,
-          "r": -3
-        },
+        "coord": { "q": 7, "r": -3 },
         "terrain": "stone"
       },
       {
-        "coord": {
-          "q": -7,
-          "r": -2
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": -6,
-          "r": -2
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": -5,
-          "r": -2
-        },
+        "coord": { "q": -8, "r": -2 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": -4,
-          "r": -2
-        },
+        "coord": { "q": -7, "r": -2 },
+        "terrain": "trees"
+      },
+      {
+        "coord": { "q": -6, "r": -2 },
+        "terrain": "food"
+      },
+      {
+        "coord": { "q": -5, "r": -2 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -4, "r": -2 },
         "terrain": "iron"
       },
       {
-        "coord": {
-          "q": -3,
-          "r": -2
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": -2,
-          "r": -2
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": -1,
-          "r": -2
-        },
-        "terrain": "stone"
-      },
-      {
-        "coord": {
-          "q": 0,
-          "r": -2
-        },
+        "coord": { "q": -3, "r": -2 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 1,
-          "r": -2
-        },
+        "coord": { "q": -2, "r": -2 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -1, "r": -2 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 0, "r": -2 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 1, "r": -2 },
         "terrain": "stone"
       },
       {
-        "coord": {
-          "q": 2,
-          "r": -2
-        },
+        "coord": { "q": 2, "r": -2 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": 3,
-          "r": -2
-        },
-        "terrain": "food"
+        "coord": { "q": 3, "r": -2 },
+        "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 4,
-          "r": -2
-        },
+        "coord": { "q": 4, "r": -2 },
         "terrain": "iron"
       },
       {
-        "coord": {
-          "q": 5,
-          "r": -2
-        },
+        "coord": { "q": 5, "r": -2 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 6,
-          "r": -2
-        },
+        "coord": { "q": 6, "r": -2 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": 7,
-          "r": -2
-        },
+        "coord": { "q": 7, "r": -2 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": -7,
-          "r": -1
-        },
+        "coord": { "q": -8, "r": -1 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": -6,
-          "r": -1
-        },
+        "coord": { "q": -7, "r": -1 },
+        "terrain": "food"
+      },
+      {
+        "coord": { "q": -6, "r": -1 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": -5,
-          "r": -1
-        },
+        "coord": { "q": -5, "r": -1 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": -4,
-          "r": -1
-        },
+        "coord": { "q": -4, "r": -1 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": -3,
-          "r": -1
-        },
+        "coord": { "q": -3, "r": -1 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": -2,
-          "r": -1
-        },
+        "coord": { "q": -2, "r": -1 },
         "terrain": "stone"
       },
       {
-        "coord": {
-          "q": -1,
-          "r": -1
-        },
+        "coord": { "q": -1, "r": -1 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 0,
-          "r": -1
-        },
+        "coord": { "q": 0, "r": -1 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 1, "r": -1 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 2, "r": -1 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 3, "r": -1 },
+        "terrain": "trees"
+      },
+      {
+        "coord": { "q": 4, "r": -1 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 5, "r": -1 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 6, "r": -1 },
+        "terrain": "trees"
+      },
+      {
+        "coord": { "q": 7, "r": -1 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": 1,
-          "r": -1
-        },
+        "coord": { "q": -8, "r": 0 },
+        "terrain": "trees"
+      },
+      {
+        "coord": { "q": -7, "r": 0 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 2,
-          "r": -1
-        },
+        "coord": { "q": -6, "r": 0 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -5, "r": 0 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -4, "r": 0 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -3, "r": 0 },
+        "terrain": "food"
+      },
+      {
+        "coord": { "q": -2, "r": 0 },
+        "terrain": "trees"
+      },
+      {
+        "coord": { "q": -1, "r": 0 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 0, "r": 0 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 1, "r": 0 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 2, "r": 0 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 3, "r": 0 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 4, "r": 0 },
+        "terrain": "trees"
+      },
+      {
+        "coord": { "q": 5, "r": 0 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 6, "r": 0 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 7, "r": 0 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -8, "r": 1 },
         "terrain": "stone"
       },
       {
-        "coord": {
-          "q": 3,
-          "r": -1
-        },
+        "coord": { "q": -7, "r": 1 },
+        "terrain": "food"
+      },
+      {
+        "coord": { "q": -6, "r": 1 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -5, "r": 1 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": 4,
-          "r": -1
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": 5,
-          "r": -1
-        },
+        "coord": { "q": -4, "r": 1 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 6,
-          "r": -1
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": 7,
-          "r": -1
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": -7,
-          "r": 0
-        },
+        "coord": { "q": -3, "r": 1 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": -6,
-          "r": 0
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": -5,
-          "r": 0
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": -4,
-          "r": 0
-        },
+        "coord": { "q": -2, "r": 1 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": -3,
-          "r": 0
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": -2,
-          "r": 0
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": -1,
-          "r": 0
-        },
+        "coord": { "q": -1, "r": 1 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 0,
-          "r": 0
-        },
+        "coord": { "q": 0, "r": 1 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 1,
-          "r": 0
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": 2,
-          "r": 0
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": 3,
-          "r": 0
-        },
+        "coord": { "q": 1, "r": 1 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 4,
-          "r": 0
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": 5,
-          "r": 0
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": 6,
-          "r": 0
-        },
-        "terrain": "grass"
-      },
-      {
-        "coord": {
-          "q": 7,
-          "r": 0
-        },
-        "terrain": "grass"
-      },
-      {
-        "coord": {
-          "q": -7,
-          "r": 1
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": -6,
-          "r": 1
-        },
-        "terrain": "grass"
-      },
-      {
-        "coord": {
-          "q": -5,
-          "r": 1
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": -4,
-          "r": 1
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": -3,
-          "r": 1
-        },
-        "terrain": "grass"
-      },
-      {
-        "coord": {
-          "q": -2,
-          "r": 1
-        },
+        "coord": { "q": 2, "r": 1 },
         "terrain": "stone"
       },
       {
-        "coord": {
-          "q": -1,
-          "r": 1
-        },
-        "terrain": "grass"
-      },
-      {
-        "coord": {
-          "q": 0,
-          "r": 1
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": 1,
-          "r": 1
-        },
-        "terrain": "grass"
-      },
-      {
-        "coord": {
-          "q": 2,
-          "r": 1
-        },
-        "terrain": "stone"
-      },
-      {
-        "coord": {
-          "q": 3,
-          "r": 1
-        },
+        "coord": { "q": 3, "r": 1 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": 4,
-          "r": 1
-        },
+        "coord": { "q": 4, "r": 1 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": 5,
-          "r": 1
-        },
+        "coord": { "q": 5, "r": 1 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 6,
-          "r": 1
-        },
+        "coord": { "q": 6, "r": 1 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": 7,
-          "r": 1
-        },
+        "coord": { "q": 7, "r": 1 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": -7,
-          "r": 2
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": -6,
-          "r": 2
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": -5,
-          "r": 2
-        },
+        "coord": { "q": -8, "r": 2 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": -4,
-          "r": 2
-        },
+        "coord": { "q": -7, "r": 2 },
+        "terrain": "trees"
+      },
+      {
+        "coord": { "q": -6, "r": 2 },
+        "terrain": "food"
+      },
+      {
+        "coord": { "q": -5, "r": 2 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -4, "r": 2 },
         "terrain": "iron"
       },
       {
-        "coord": {
-          "q": -3,
-          "r": 2
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": -2,
-          "r": 2
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": -1,
-          "r": 2
-        },
-        "terrain": "stone"
-      },
-      {
-        "coord": {
-          "q": 0,
-          "r": 2
-        },
+        "coord": { "q": -3, "r": 2 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 1,
-          "r": 2
-        },
-        "terrain": "stone"
-      },
-      {
-        "coord": {
-          "q": 2,
-          "r": 2
-        },
+        "coord": { "q": -2, "r": 2 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": 3,
-          "r": 2
-        },
-        "terrain": "food"
+        "coord": { "q": -1, "r": 2 },
+        "terrain": "stone"
       },
       {
-        "coord": {
-          "q": 4,
-          "r": 2
-        },
+        "coord": { "q": 0, "r": 2 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 1, "r": 2 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 2, "r": 2 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 3, "r": 2 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 4, "r": 2 },
         "terrain": "iron"
       },
       {
-        "coord": {
-          "q": 5,
-          "r": 2
-        },
+        "coord": { "q": 5, "r": 2 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 6,
-          "r": 2
-        },
+        "coord": { "q": 6, "r": 2 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": 7,
-          "r": 2
-        },
+        "coord": { "q": 7, "r": 2 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": -7,
-          "r": 3
-        },
+        "coord": { "q": -8, "r": 3 },
+        "terrain": "food"
+      },
+      {
+        "coord": { "q": -7, "r": 3 },
         "terrain": "stone"
       },
       {
-        "coord": {
-          "q": -6,
-          "r": 3
-        },
+        "coord": { "q": -6, "r": 3 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": -5,
-          "r": 3
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": -4,
-          "r": 3
-        },
+        "coord": { "q": -5, "r": 3 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": -3,
-          "r": 3
-        },
+        "coord": { "q": -4, "r": 3 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -3, "r": 3 },
         "terrain": "gold-vein"
       },
       {
-        "coord": {
-          "q": -2,
-          "r": 3
-        },
+        "coord": { "q": -2, "r": 3 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": -1,
-          "r": 3
-        },
+        "coord": { "q": -1, "r": 3 },
         "terrain": "iron"
       },
       {
-        "coord": {
-          "q": 0,
-          "r": 3
-        },
+        "coord": { "q": 0, "r": 3 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 1,
-          "r": 3
-        },
-        "terrain": "iron"
+        "coord": { "q": 1, "r": 3 },
+        "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 2,
-          "r": 3
-        },
-        "terrain": "food"
+        "coord": { "q": 2, "r": 3 },
+        "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 3,
-          "r": 3
-        },
+        "coord": { "q": 3, "r": 3 },
         "terrain": "gold-vein"
       },
       {
-        "coord": {
-          "q": 4,
-          "r": 3
-        },
+        "coord": { "q": 4, "r": 3 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 5,
-          "r": 3
-        },
+        "coord": { "q": 5, "r": 3 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": 6,
-          "r": 3
-        },
+        "coord": { "q": 6, "r": 3 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": 7,
-          "r": 3
-        },
+        "coord": { "q": 7, "r": 3 },
         "terrain": "stone"
       },
       {
-        "coord": {
-          "q": -7,
-          "r": 4
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": -6,
-          "r": 4
-        },
+        "coord": { "q": -8, "r": 4 },
         "terrain": "trees"
       },
       {
-        "coord": {
-          "q": -5,
-          "r": 4
-        },
+        "coord": { "q": -7, "r": 4 },
+        "terrain": "food"
+      },
+      {
+        "coord": { "q": -6, "r": 4 },
+        "terrain": "trees"
+      },
+      {
+        "coord": { "q": -5, "r": 4 },
         "terrain": "iron"
       },
       {
-        "coord": {
-          "q": -4,
-          "r": 4
-        },
+        "coord": { "q": -4, "r": 4 },
         "terrain": "stone"
       },
       {
-        "coord": {
-          "q": -3,
-          "r": 4
-        },
+        "coord": { "q": -3, "r": 4 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": -2,
-          "r": 4
-        },
+        "coord": { "q": -2, "r": 4 },
         "terrain": "mana-crystal"
       },
       {
-        "coord": {
-          "q": -1,
-          "r": 4
-        },
+        "coord": { "q": -1, "r": 4 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 0,
-          "r": 4
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": 1,
-          "r": 4
-        },
+        "coord": { "q": 0, "r": 4 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 2,
-          "r": 4
-        },
-        "terrain": "mana-crystal"
-      },
-      {
-        "coord": {
-          "q": 3,
-          "r": 4
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": 4,
-          "r": 4
-        },
-        "terrain": "stone"
-      },
-      {
-        "coord": {
-          "q": 5,
-          "r": 4
-        },
-        "terrain": "iron"
-      },
-      {
-        "coord": {
-          "q": 6,
-          "r": 4
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": 7,
-          "r": 4
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": -7,
-          "r": 5
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": -6,
-          "r": 5
-        },
-        "terrain": "stone"
-      },
-      {
-        "coord": {
-          "q": -5,
-          "r": 5
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": -4,
-          "r": 5
-        },
-        "terrain": "gold-vein"
-      },
-      {
-        "coord": {
-          "q": -3,
-          "r": 5
-        },
-        "terrain": "iron"
-      },
-      {
-        "coord": {
-          "q": -2,
-          "r": 5
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": -1,
-          "r": 5
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": 0,
-          "r": 5
-        },
+        "coord": { "q": 1, "r": 4 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": 1,
-          "r": 5
-        },
-        "terrain": "trees"
+        "coord": { "q": 2, "r": 4 },
+        "terrain": "mana-crystal"
       },
       {
-        "coord": {
-          "q": 2,
-          "r": 5
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": 3,
-          "r": 5
-        },
-        "terrain": "iron"
-      },
-      {
-        "coord": {
-          "q": 4,
-          "r": 5
-        },
-        "terrain": "gold-vein"
-      },
-      {
-        "coord": {
-          "q": 5,
-          "r": 5
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": 6,
-          "r": 5
-        },
-        "terrain": "stone"
-      },
-      {
-        "coord": {
-          "q": 7,
-          "r": 5
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": -7,
-          "r": 6
-        },
+        "coord": { "q": 3, "r": 4 },
         "terrain": "grass"
       },
       {
-        "coord": {
-          "q": -6,
-          "r": 6
-        },
-        "terrain": "mana-crystal"
+        "coord": { "q": 4, "r": 4 },
+        "terrain": "grass"
       },
       {
-        "coord": {
-          "q": -5,
-          "r": 6
-        },
-        "terrain": "stone"
+        "coord": { "q": 5, "r": 4 },
+        "terrain": "grass"
       },
       {
-        "coord": {
-          "q": -4,
-          "r": 6
-        },
+        "coord": { "q": 6, "r": 4 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 7, "r": 4 },
         "terrain": "food"
       },
       {
-        "coord": {
-          "q": -3,
-          "r": 6
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": -2,
-          "r": 6
-        },
-        "terrain": "gold-vein"
-      },
-      {
-        "coord": {
-          "q": -1,
-          "r": 6
-        },
-        "terrain": "iron"
-      },
-      {
-        "coord": {
-          "q": 0,
-          "r": 6
-        },
-        "terrain": "mana-crystal"
-      },
-      {
-        "coord": {
-          "q": 1,
-          "r": 6
-        },
-        "terrain": "iron"
-      },
-      {
-        "coord": {
-          "q": 2,
-          "r": 6
-        },
-        "terrain": "gold-vein"
-      },
-      {
-        "coord": {
-          "q": 3,
-          "r": 6
-        },
-        "terrain": "trees"
-      },
-      {
-        "coord": {
-          "q": 4,
-          "r": 6
-        },
-        "terrain": "food"
-      },
-      {
-        "coord": {
-          "q": 5,
-          "r": 6
-        },
+        "coord": { "q": -8, "r": 5 },
         "terrain": "stone"
       },
       {
-        "coord": {
-          "q": 6,
-          "r": 6
-        },
+        "coord": { "q": -7, "r": 5 },
+        "terrain": "trees"
+      },
+      {
+        "coord": { "q": -6, "r": 5 },
+        "terrain": "stone"
+      },
+      {
+        "coord": { "q": -5, "r": 5 },
+        "terrain": "food"
+      },
+      {
+        "coord": { "q": -4, "r": 5 },
+        "terrain": "gold-vein"
+      },
+      {
+        "coord": { "q": -3, "r": 5 },
+        "terrain": "iron"
+      },
+      {
+        "coord": { "q": -2, "r": 5 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -1, "r": 5 },
+        "terrain": "trees"
+      },
+      {
+        "coord": { "q": 0, "r": 5 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 1, "r": 5 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": 2, "r": 5 },
+        "terrain": "food"
+      },
+      {
+        "coord": { "q": 3, "r": 5 },
+        "terrain": "iron"
+      },
+      {
+        "coord": { "q": 4, "r": 5 },
+        "terrain": "gold-vein"
+      },
+      {
+        "coord": { "q": 5, "r": 5 },
+        "terrain": "food"
+      },
+      {
+        "coord": { "q": 6, "r": 5 },
+        "terrain": "stone"
+      },
+      {
+        "coord": { "q": 7, "r": 5 },
+        "terrain": "trees"
+      },
+      {
+        "coord": { "q": -8, "r": 6 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -7, "r": 6 },
+        "terrain": "grass"
+      },
+      {
+        "coord": { "q": -6, "r": 6 },
         "terrain": "mana-crystal"
       },
       {
-        "coord": {
-          "q": 7,
-          "r": 6
-        },
+        "coord": { "q": -5, "r": 6 },
+        "terrain": "stone"
+      },
+      {
+        "coord": { "q": -4, "r": 6 },
+        "terrain": "food"
+      },
+      {
+        "coord": { "q": -3, "r": 6 },
+        "terrain": "trees"
+      },
+      {
+        "coord": { "q": -2, "r": 6 },
+        "terrain": "gold-vein"
+      },
+      {
+        "coord": { "q": -1, "r": 6 },
+        "terrain": "iron"
+      },
+      {
+        "coord": { "q": 0, "r": 6 },
+        "terrain": "mana-crystal"
+      },
+      {
+        "coord": { "q": 1, "r": 6 },
+        "terrain": "iron"
+      },
+      {
+        "coord": { "q": 2, "r": 6 },
+        "terrain": "gold-vein"
+      },
+      {
+        "coord": { "q": 3, "r": 6 },
+        "terrain": "trees"
+      },
+      {
+        "coord": { "q": 4, "r": 6 },
+        "terrain": "food"
+      },
+      {
+        "coord": { "q": 5, "r": 6 },
+        "terrain": "stone"
+      },
+      {
+        "coord": { "q": 6, "r": 6 },
+        "terrain": "mana-crystal"
+      },
+      {
+        "coord": { "q": 7, "r": 6 },
         "terrain": "grass"
       }
     ]

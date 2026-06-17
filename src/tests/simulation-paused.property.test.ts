@@ -120,11 +120,13 @@ function createWaitingGameState(
   for (let q = -3; q <= 3; q++) {
     for (let r = -6; r <= 6; r++) {
       const key = coordToKey({ q, r });
+      // Use gold-vein terrain so the default test card (Gold-harvesting building)
+      // passes terrain validation.
       cells.set(key, {
         coord: { q, r },
-        terrain: 'grass',
-        resource: null,
-        resourceAmount: 0,
+        terrain: 'gold-vein',
+        resource: 'Gold',
+        resourceAmount: 100,
         entityId: null,
       });
       if (r > 0) playerTerritory.add(key);

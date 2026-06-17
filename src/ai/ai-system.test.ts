@@ -153,7 +153,7 @@ describe('AISystem', () => {
     it('acts after sufficient time has elapsed (3-5 seconds)', () => {
       const aiTerritory = new Set(['0,-5', '1,-5', '2,-5']);
       const board = makeBoard(
-        [[0, -5, 'grass'], [1, -5, 'grass'], [2, -5, 'grass']],
+        [[0, -5, 'gold-vein'], [1, -5, 'gold-vein'], [2, -5, 'gold-vein']],
         aiTerritory
       );
       const card = makeCard({ costAmount: 5 });
@@ -208,7 +208,7 @@ describe('AISystem', () => {
       // AI has 5 Gold (below threshold)
       const aiTerritory = new Set(['0,-5', '1,-5', '2,-5', '3,-5']);
       const board = makeBoard(
-        [[0, -5, 'grass'], [1, -5, 'grass'], [2, -5, 'grass'], [3, -5, 'grass']],
+        [[0, -5, 'gold-vein'], [1, -5, 'gold-vein'], [2, -5, 'gold-vein'], [3, -5, 'gold-vein']],
         aiTerritory
       );
 
@@ -409,7 +409,7 @@ describe('AISystem', () => {
     it('plays the most expensive affordable card of the priority type', () => {
       const aiTerritory = new Set(['0,-5', '1,-5', '2,-5']);
       const board = makeBoard(
-        [[0, -5, 'grass'], [1, -5, 'grass'], [2, -5, 'grass']],
+        [[0, -5, 'gold-vein'], [1, -5, 'gold-vein'], [2, -5, 'gold-vein']],
         aiTerritory
       );
 

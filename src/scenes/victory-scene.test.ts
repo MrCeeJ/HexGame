@@ -136,6 +136,91 @@ describe('VictoryScene', () => {
     });
   });
 
+  describe('results table rendering', () => {
+    it('renders all four statistics rows', () => {
+      scene.setResult(makeResult());
+      const state = scene.getState();
+
+      expect(state.rows).toHaveLength(4);
+      expect(state.rows.map((r) => r.label)).toEqual([
+        'Buildings Produced',
+        'Units Produced',
+        'Total Damage Dealt',
+        'Game Length',
+      ]);
+    });
+
+    it('displays player values on left and AI values on right', () => {
+      const result = makeResult({
+        matchStatistics: {
+          player: { buildingsProduced: 7, unitsProduced: 15, totalDamageDealt: 2000 },
+          ai: { buildingsProduced: 4, unitsProduced: 9, totalDamageDealt: 1500 },
+        },
+      });
+      scene.setResult(result);
+      const state = scene.getState();
+
+      // Player values are in playerValue field (rendered on left)
+      expect(state.rows[0].playerValue).toBe('7');
+      expect(state.rows[1].playerValue).toBe('15');
+      expect(state.rows[2].playerValue).toBe('2000');
+
+      // AI values are in aiValue field (rendered on right)
+      expect(state.rows[0].aiValue).toBe('4');
+      expect(state.rows[1].aiValue).toBe('9');
+      expect(state.rows[2].aiValue).toBe('1500');
+    });
+
+    it('displays winner indicator when player wins', () => {
+      const result = makeResult({ winner: 'player' });
+      scene.setResult(result);
+      const state = scene.getState();
+
+      // Winner is stored in result for rendering the star indicator
+      expect(state.result?.winner).toBe('player');
+      expect(state.title).toBe('Victory!');
+    });
+
+    it('displays winner indicator when AI wins', () => {
+      const result = makeResult({ winner: 'ai' });
+      scene.setResult(result);
+      const state = scene.getState();
+
+      expect(state.result?.winner).toBe('ai');
+      expect(state.title).toBe('Defeat!');
+    });
+
+    it('shows no winner indicator for a draw', () => {
+      const result = makeResult({ winner: 'draw' });
+      scene.setResult(result);
+      const state = scene.getState();
+
+      // For a draw, winner is 'draw' — no star indicator rendered for either side
+      expect(state.result?.winner).toBe('draw');
+      expect(state.title).toBe('Draw!');
+    });
+
+    it('formats game length as mm:ss', () => {
+      const result = makeResult({ elapsedTime: 272 }); // 4 min 32 sec
+      scene.setResult(result);
+      const state = scene.getState();
+
+      const gameLengthRow = state.rows.find((r) => r.label === 'Game Length');
+      expect(gameLengthRow?.playerValue).toBe('04:32');
+      expect(gameLengthRow?.aiValue).toBe('04:32');
+    });
+
+    it('formats short game length correctly', () => {
+      const result = makeResult({ elapsedTime: 65 }); // 1 min 5 sec
+      scene.setResult(result);
+      const state = scene.getState();
+
+      const gameLengthRow = state.rows.find((r) => r.label === 'Game Length');
+      expect(gameLengthRow?.playerValue).toBe('01:05');
+      expect(gameLengthRow?.aiValue).toBe('01:05');
+    });
+  });
+
   describe('Continue button', () => {
     it('navigates to main-menu when clicked', () => {
       scene.setResult(makeResult());

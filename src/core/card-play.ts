@@ -8,6 +8,7 @@ import {
 } from './types';
 import { applyAttributeEffects, EntityProperties, CastleBonus } from './attribute-utils';
 import { hexNeighbors, coordToKey } from './hex-utils';
+import { isTerrainValidForCard } from './terrain-validation';
 
 /**
  * Result of attempting to play a card.
@@ -113,6 +114,15 @@ export function playCard(
       success: false,
       reason: 'invalid_placement',
       message: `Target cell (${target.q},${target.r}) does not exist on the board`,
+    };
+  }
+
+  // Target cell must satisfy terrain restriction (Req 4.1, 4.2, 4.3)
+  if (!isTerrainValidForCard(targetCell.terrain, card)) {
+    return {
+      success: false,
+      reason: 'invalid_placement',
+      message: `Card "${card.name}" cannot be placed on ${targetCell.terrain} terrain`,
     };
   }
 
