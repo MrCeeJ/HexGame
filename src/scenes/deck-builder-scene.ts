@@ -182,6 +182,7 @@ export class DeckBuilderScene implements Scene {
     if (!cardExists) return;
 
     this.state.editor.cardIds.push(cardId);
+    this.rebuildUI();
   }
 
   /**
@@ -193,6 +194,7 @@ export class DeckBuilderScene implements Scene {
     if (index >= 0) {
       this.state.editor.cardIds.splice(index, 1);
     }
+    this.rebuildUI();
   }
 
   /**
@@ -221,6 +223,7 @@ export class DeckBuilderScene implements Scene {
     if (!castleType) return;
 
     this.state.editor.castleType = castleTypeName;
+    this.rebuildUI();
   }
 
   /**
@@ -271,6 +274,7 @@ export class DeckBuilderScene implements Scene {
     this.state.message = `Deck "${deck.name}" saved successfully.`;
     this.state.messageTimer = 3000;
     this.state.view = 'list';
+    this.rebuildUI();
     return true;
   }
 
@@ -325,6 +329,7 @@ export class DeckBuilderScene implements Scene {
     const bg = new Graphics();
     bg.rect(0, 0, screenW, screenH);
     bg.fill({ color: 0x1a1a2e });
+    bg.eventMode = 'none'; // don't capture pointer events
     container.addChild(bg);
 
     // Title
@@ -373,6 +378,7 @@ export class DeckBuilderScene implements Scene {
     leftPanel.roundRect(leftX, panelY, leftW, panelH, 8);
     leftPanel.fill({ color: 0x2a2a4a });
     leftPanel.stroke({ color: 0x444488, width: 1 });
+    leftPanel.eventMode = 'none';
     container.addChild(leftPanel);
 
     const leftTitle = new Text({
@@ -431,6 +437,7 @@ export class DeckBuilderScene implements Scene {
     rightPanel.roundRect(rightX, panelY, rightW, panelH, 8);
     rightPanel.fill({ color: 0x2a2a4a });
     rightPanel.stroke({ color: 0x444488, width: 1 });
+    rightPanel.eventMode = 'none';
     container.addChild(rightPanel);
 
     const rightTitle = new Text({
@@ -463,6 +470,15 @@ export class DeckBuilderScene implements Scene {
     nameInputBg.roundRect(rightX + 110, panelY + 64, rightW - 135, 24, 4);
     nameInputBg.fill({ color: 0x3a3a5a });
     nameInputBg.stroke({ color: 0x555599, width: 1 });
+    nameInputBg.eventMode = 'static';
+    nameInputBg.cursor = 'pointer';
+    nameInputBg.on('pointerdown', () => {
+      const name = window.prompt('Enter deck name:', this.state.editor.name || '');
+      if (name !== null) {
+        this.setDeckName(name);
+        this.rebuildUI();
+      }
+    });
     container.addChild(nameInputBg);
 
     const nameValue = new Text({
@@ -632,5 +648,13 @@ export class DeckBuilderScene implements Scene {
       this.container.destroy({ children: true });
       this.container = null;
     }
+  }
+
+  /**
+   * Rebuild the UI to reflect state changes (e.g., after adding/removing cards).
+   */
+  private rebuildUI(): void {
+    this.destroyUI();
+    this.createUI();
   }
 }

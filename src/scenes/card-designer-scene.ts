@@ -432,6 +432,7 @@ export class CardDesignerScene implements Scene {
     const bg = new Graphics();
     bg.rect(0, 0, screenW, screenH);
     bg.fill({ color: 0x1a1a2e });
+    bg.eventMode = 'none';
     container.addChild(bg);
 
     // Title
@@ -480,6 +481,7 @@ export class CardDesignerScene implements Scene {
     formPanel.roundRect(formX, formY, formW, formH, 8);
     formPanel.fill({ color: 0x2a2a4a });
     formPanel.stroke({ color: 0x444488, width: 1 });
+    formPanel.eventMode = 'none';
     container.addChild(formPanel);
 
     const formTitle = new Text({
@@ -574,6 +576,7 @@ export class CardDesignerScene implements Scene {
     listPanel.roundRect(listX, formY, listW, listH, 8);
     listPanel.fill({ color: 0x2a2a4a });
     listPanel.stroke({ color: 0x444488, width: 1 });
+    listPanel.eventMode = 'none';
     container.addChild(listPanel);
 
     const listTitle = new Text({
